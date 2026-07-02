@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Used Apple Value Finder — Stack Rank</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="rank">
+<header class="site">
+  <div class="wrap">
+    <span class="brand">Used <span class="apple"></span>Apple Value Finder</span>
+    <nav class="tabs">
+      <a class="active" href="index.html" aria-current="page">Stack rank</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Which used Apple device is actually worth buying?</h1>
+  <p class="subtitle">
+    Every device below is ranked on one question: <b>how many years of Apple software
+    updates do you get per dollar of used price?</b> Prices are real listings from
+    Back Market, Swappa, Apple Certified Refurbished, and other refurbishers — click
+    any price to buy. <span class="asof">Prices &amp; support outlook researched <span class="asof-date"></span>.</span>
+  </p>
+
+  <div class="filters">
+    <span class="label">Category</span>
+    <span id="cat-chips" style="display:contents"></span>
+    <span class="spacer"></span>
+    <label class="label" for="metric-select">Rank by</label>
+    <select id="metric-select" class="control">
+      <option value="costPerYear" selected>Cost per year of updates (best value first)</option>
+      <option value="remaining">Years of updates left (longest first)</option>
+      <option value="price">Best used price (cheapest first)</option>
+    </select>
+  </div>
+
+  <h2>Stack rank</h2>
+  <p class="section-note" id="rank-metric-label"></p>
+  <div class="panel chart-box" id="rank-chart"></div>
+
+  <h2>Price vs. update runway</h2>
+  <p class="section-note">
+    Down and to the right is the trap (expensive, short runway) — the best buys sit
+    up and to the left. The five best years-per-dollar devices are labeled.
+  </p>
+  <div class="panel chart-box" id="scatter-chart"></div>
+
+  <h2>Full ranking with buy links</h2>
+  <p class="section-note">
+    Every listed price links to a real purchase page. <b>~</b> marks a recently verified
+    market price where the live listing fluctuates; the link goes to the vendor's page
+    for that model.
+  </p>
+  <div id="rank-table"></div>
+
+  <details class="method">
+    <summary>Methodology — how the ranking works</summary>
+    <div class="panel">
+      <p><b>Updates left</b> counts the years from the research date until the device is
+      expected to stop receiving <i>security</i> updates from Apple. That is the true end
+      of safe use. The support outlook column also shows the last expected <i>major OS</i>
+      year (new features stop earlier than security patches, historically by ~2 years).</p>
+      <p><b>Support outlook</b> is <code>confirmed</code> when Apple has already announced the drop
+      (e.g. watchOS 27 ended major updates for Series 7/8, SE&nbsp;2 and Ultra&nbsp;1 at WWDC 2026)
+      and <code>estimated</code> when projected from Apple's historical support pattern
+      (iPhones ~6–8 major iOS versions plus ~2 years of security patches; Apple Silicon Macs ~7–8 years;
+      watches ~4–5 years).</p>
+      <p><b>Cost per year of updates</b> = best live used/refurbished price ÷ years of updates left.
+      Lower is better: a $250 phone with 4 years left ($63/yr) beats a $150 phone with 1.5 years left ($100/yr).</p>
+      <p><b>Prices</b> are for unlocked devices in good/refurbished condition at base storage unless noted,
+      researched from Back Market, Swappa, Apple Certified Refurbished, Gazelle, Amazon Renewed and
+      Best Buy. Used prices move daily — treat them as the market level, and click through for the live price.</p>
+    </div>
+  </details>
+
+  <footer class="site">
+    Independent research tool — not affiliated with Apple. Update projections beyond
+    Apple's announced OS versions are estimates and can change at any WWDC.
+  </footer>
+</main>
+
+<script src="data/devices.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

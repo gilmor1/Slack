@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Used Apple Value Finder — Compare</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="compare">
+<header class="site">
+  <div class="wrap">
+    <span class="brand">Used <span class="apple"></span>Apple Value Finder</span>
+    <nav class="tabs">
+      <a href="index.html">Stack rank</a>
+      <a class="active" href="compare.html" aria-current="page">Compare</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Compare used Apple devices head-to-head</h1>
+  <p class="subtitle">
+    Pick up to four devices to compare what they cost used, how long Apple will keep
+    them updated, and where to buy each one right now.
+    <span class="asof">Prices &amp; support outlook researched <span class="asof-date"></span>.</span>
+  </p>
+
+  <div class="pickers" id="pickers"></div>
+
+  <div class="compare-grid" id="compare-grid"></div>
+
+  <h2>Support runway</h2>
+  <p class="section-note">
+    Each bar runs from the device's release to its expected end of support. The colored
+    segment is the period of major OS updates (new features); the gray tail is
+    security-updates-only. Anything ending near the "today" line is a short-runway buy.
+  </p>
+  <div class="panel chart-box" id="timeline"></div>
+
+  <footer class="site">
+    Independent research tool — not affiliated with Apple. Update projections beyond
+    Apple's announced OS versions are estimates and can change at any WWDC.
+    See the <a href="index.html">stack rank page</a> for full methodology.
+  </footer>
+</main>
+
+<script src="data/devices.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
